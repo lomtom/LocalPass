@@ -8,7 +8,7 @@
 | :---: | :---: | :---: |
 | [![密码库中的搜索、收藏和验证码倒计时](docs/screenshots/home.jpg)](docs/screenshots/home.jpg) | [![GitHub 示例账号的密码和动态验证码](docs/screenshots/detail.jpg)](docs/screenshots/detail.jpg) | [![在模拟登录页为 example.com 选择账号](docs/screenshots/autofill.jpg)](docs/screenshots/autofill.jpg) |
 
-截图来自 LocalPass Demo，使用虚拟账号。点击图片可查看原图。
+截图使用虚拟账号，第三张展示模拟登录流程。点击图片可查看原图。
 
 ## 快速上手
 
@@ -63,10 +63,4 @@ cd LocalPass
 
 生成的安装包位于 `app/build/outputs/apk/debug/app-debug.apk`。
 
-### 体验演示版
-
-运行 `./gradlew :demo:assembleDebug` 构建紫色图标的 LocalPass Demo（`pass.local.demo`），可与主应用（`pass.local`）同时安装。
-
-演示版允许截屏，示例数据只保存在内存中。打开 GitHub 示例账号可查看验证码倒计时，进入「设置 → 系统自动填充」可体验模拟登录。设置底部可重置示例数据。**请勿输入真实账号、密码或验证码密钥。**
-
-[主应用源码](app/src/main/) · [演示版源码](demo/src/main/) · [截图指南](docs/screenshots/README.md)
+[应用源码](app/src/main/) · [截图说明](docs/screenshots/README.md)
