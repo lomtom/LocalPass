@@ -10,7 +10,7 @@ import javax.crypto.*;
 import javax.crypto.spec.*;
 import org.json.*;
 
-final class Vault {
+class Vault {
     static final SecureRandom random = new SecureRandom();
     static final String alias = "LocalPass.bio.v2";
     final AtomicFile file, bio;

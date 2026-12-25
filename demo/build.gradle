@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'pass.local'
+    compileSdk 35
+    sourceSets.main.java.srcDir '../app/src/main/java'
+    sourceSets.main.res.srcDir '../app/src/main/res'
+    sourceSets.main.assets.srcDir '../app/src/main/assets'
+    defaultConfig {
+        applicationId 'pass.local.demo'
+        minSdk 30
+        targetSdk 35
+        versionCode 18
+        versionName '1.9.3'
+    }
+}
+dependencies { implementation fileTree(dir: '../app/libs', include: ['*.jar']) }

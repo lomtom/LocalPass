@@ -76,6 +76,7 @@ public class Main extends Screen {
     Uri pendingPhoto;
     boolean cameraRequested;
     Binding binding;
+    boolean previewBinding(Binding binding){return false;}
     class Binding {
         final EditText name,user;
         final TextView control;
@@ -87,6 +88,7 @@ public class Main extends Screen {
         }
         void render(){control.setText(config==null?"＋ 添加动态验证码":"动态验证码  ·  已绑定  ›");}
         void chooseMethod(){
+            if(previewBinding(this))return;
             String[] labels=config==null?new String[]{"扫描二维码","从相册识别","手动输入密钥"}:
                 new String[]{"扫码替换","从相册替换","手动替换密钥","移除动态验证码"};
             options("动态验证码",labels,n->{
@@ -215,7 +217,7 @@ public class Main extends Screen {
         LinearLayout panel;
         Sheet(){
             super(Main.this,android.R.style.Theme_Material_Light_Dialog_NoActionBar);
-            Window w=getWindow();w.addFlags(WindowManager.LayoutParams.FLAG_SECURE|WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            Window w=getWindow();protect(w);w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             w.setDimAmount(.36f);w.setBackgroundDrawableResource(android.R.color.transparent);
             w.setGravity(Gravity.BOTTOM);w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             panel=box(false);panel.setBackground(shape(paper,26));panel.setPadding(dp(18),dp(12),dp(18),dp(22));
@@ -268,6 +270,9 @@ public class Main extends Screen {
         if(token!=null&&sealed==null&&draft==null){new PendingSave(this,token).start();return;}
         showVault();
     }
+    void accountIcon(ImageView icon,JSONObject r){
+        try{icon.setImageDrawable(getPackageManager().getApplicationIcon(r.getString("pkg")));}catch(Exception e){icon.setImageResource(R.drawable.logo);}
+    }
     void showVault(){
         if(returning){returning=false;settings();return;}
         draft=null;
@@ -310,7 +315,7 @@ public class Main extends Screen {
                 }
                 JSONObject r=getItem(i);
                 ImageView icon=(ImageView)row.getChildAt(0);
-                try{icon.setImageDrawable(getPackageManager().getApplicationIcon(r.getString("pkg")));}catch(Exception e){icon.setImageResource(R.drawable.logo);}
+                accountIcon(icon,r);
                 LinearLayout info=(LinearLayout)row.getChildAt(1);
                 String u=r.optString("user");if(u.isEmpty())u="动态验证码";
                 for(int j=0;j<2;j++){

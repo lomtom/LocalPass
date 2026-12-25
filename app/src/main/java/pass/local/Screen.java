@@ -210,9 +210,10 @@ abstract class Screen extends Activity {
         dark=(getResources().getConfiguration().uiMode&48)==32;
         if(dark){green=0xff93ddbb;ink=0xffeffaf4;muted=0xffa8c5ba;paper=0xff101917;white=0xff1d2c28;mint=0xff274539;lime=0xff153128;}
     }
+    void protect(Window window){window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);}
     protected void onCreate(Bundle b){
         super.onCreate(b);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        protect(getWindow());
         getWindow().setDecorFitsSystemWindows(false);
         applyPalette();
         root=box(false); root.setBackgroundColor(paper);
